@@ -57,7 +57,7 @@ best = result.best_synthetic("RF") # best generator for Random Forest
 
 ### Density Score (model-free)
 
-Compare synthetic data quality without training classifiers — measures how
+Compare synthetic data quality without training classifiers, measures how
 well synthetic samples cover the real-data manifold:
 
 ```python
