@@ -8,11 +8,12 @@ SynthSelector benchmarks multiple synthetic data generators by training a panel 
 
 ## Features
 
-- **Multi-classifier panel** — SVM, KNN, Decision Tree, Random Forest out of the box; LightGBM and XGBoost auto-detected when installed.
-- **Three complementary metrics** — Macro F1, ROC-AUC (binary & multiclass), and Geometric Mean of per-class recalls.
-- **Weighted composite score** — Configurable weights (default 0.4 / 0.3 / 0.3) with min-max normalisation per model.
-- **Clean Python API + CLI** — Use as a library or run straight from the terminal.
-- **Binary & multiclass** — Handles any number of classes automatically.
+- **Multi-classifier panel** - SVM, KNN, Decision Tree, Random Forest out of the box; LightGBM and XGBoost auto-detected when installed.
+- **Three complementary metrics** - Macro F1, ROC-AUC (binary & multiclass), and Geometric Mean of per-class recalls.
+- **Weighted composite score** - Configurable weights (default 0.4 / 0.3 / 0.3) with min-max normalisation per model.
+- **Clean Python API + CLI** - Use as a library or run straight from the terminal.
+- **Binary & multiclass** - Handles any number of classes automatically.
+- **AI skill** - Can also be used as an AI skill: type `/mlds` in Claude Code. See [Use as an AI skill](#use-as-an-ai-skill-mlds).
 
 ---
 
@@ -88,6 +89,26 @@ python -m synthselector --train train.csv --test test.csv \
 python -m synthselector --train train.csv --test test.csv \
   --synthetic SMOTE=smote.csv CTGAN=ctgan.csv --density-only -k 5
 ```
+
+---
+
+## Use as an AI skill (`/mlds`)
+
+MLDS can also be used as an AI skill. `skills/mlds/` is an [Agent Skill](https://agentskills.io) (`SKILL.md` + scripts) that lets an AI assistant check inputs, rank generators and build a balanced training set for you.
+
+```bash
+python skills/build_skill.py            # -> dist/mlds-skill.zip (self-contained, bundles synthselector)
+python skills/build_skill.py --install  # also installs to ~/.claude/skills/mlds for Claude Code
+```
+
+- **Claude Code:** run with `--install`, then type `/mlds` followed by your request, or just ask in plain words:
+
+  ```
+  /mlds rank smote.csv and ctgan.csv against train.csv and test.csv, then build a balanced training set
+  ```
+
+- **Claude apps (claude.ai / desktop):** Settings → Capabilities → Skills → upload `dist/mlds-skill.zip`.
+- **Other agents that read `SKILL.md` skills:** copy `dist/mlds/` into their skills folder.
 
 ---
 

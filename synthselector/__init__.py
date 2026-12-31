@@ -12,6 +12,10 @@ from .metrics import compute_gmean, compute_classification_metrics
 from .classifiers import get_default_classifiers
 from .evaluator import SyntheticEvaluator
 from .density import DensityEvaluator, density_score, rank_by_density
+from .balanced_union_sampling import (
+    BalancedUnionSamplingResult,
+    balanced_union_sampling,
+)
 
 __all__ = [
     "compute_gmean",
@@ -21,4 +25,6 @@ __all__ = [
     "DensityEvaluator",
     "density_score",
     "rank_by_density",
+    "balanced_union_sampling",
+    "BalancedUnionSamplingResult",
 ]
