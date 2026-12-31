@@ -14,6 +14,7 @@ SynthSelector benchmarks multiple synthetic data generators by training a panel 
 - **Clean Python API + CLI** - Use as a library or run straight from the terminal.
 - **Binary & multiclass** - Handles any number of classes automatically.
 - **AI skill** - Can also be used as an AI skill: type `/mlds` in Claude Code. See [Use as an AI skill](#use-as-an-ai-skill-mlds).
+- **NeuroTabs Studio connector** - Natively available in [NeuroTabs Studio](https://neurotabs.github.io/studio.html), no coding needed.
 
 ---
 
@@ -21,7 +22,7 @@ SynthSelector benchmarks multiple synthetic data generators by training a panel 
 
 ```bash
 # From source
-git clone https://github.com/omicshub-cu/MLDS.git
+git clone https://github.com/mahayasa/MLDS.git
 cd MLDS
 pip install -e .
 
@@ -109,6 +110,12 @@ python skills/build_skill.py --install  # also installs to ~/.claude/skills/mlds
 
 - **Claude apps (claude.ai / desktop):** Settings → Capabilities → Skills → upload `dist/mlds-skill.zip`.
 - **Other agents that read `SKILL.md` skills:** copy `dist/mlds/` into their skills folder.
+
+### Natively available in NeuroTabs Studio
+
+The MLDS connector is built into [NeuroTabs Studio](https://neurotabs.github.io/studio.html), a local-first AI data analyst for Windows, Mac and Linux. Open **Connectors → MLDS**, accept the terms, click **Install** and switch it on. Then ask in plain words, e.g. "rank these synthetic datasets and build a balanced training set". MLDS runs on your own computer.
+
+**Website and download:** <https://neurotabs.github.io/studio.html>
 
 ---
 

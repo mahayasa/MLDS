@@ -46,9 +46,9 @@ all = ["synthselector[boost,dev]"]
 synthselector = "synthselector.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/omicshub-cu/MLDS"
-Repository = "https://github.com/omicshub-cu/MLDS"
-Issues = "https://github.com/omicshub-cu/MLDS/issues"
+Homepage = "https://github.com/mahayasa/MLDS"
+Repository = "https://github.com/mahayasa/MLDS"
+Issues = "https://github.com/mahayasa/MLDS/issues"
 
 # ── tool configs ────────────────────────────────────────────────────────
 
