@@ -9,7 +9,7 @@ SynthSelector benchmarks multiple synthetic data generators by training a panel 
 ## Features
 
 - **Multi-classifier panel** - SVM, KNN, Decision Tree, Random Forest out of the box; LightGBM and XGBoost auto-detected when installed.
-- **Three complementary metrics** - Macro F1, ROC-AUC (binary & multiclass), and Geometric Mean of per-class recalls.
+- **Three complementary metrics** - F1-Score, ROC-AUC, and G-Mean.
 - **Weighted composite score** - Configurable weights (default 0.4 / 0.3 / 0.3) with min-max normalisation per model.
 - **Clean Python API + CLI** - Use as a library or run straight from the terminal.
 - **Binary & multiclass** - Handles any number of classes automatically.
@@ -58,7 +58,7 @@ best = result.best_synthetic("RF") # best generator for Random Forest
 
 ### Density Score (model-free)
 
-Compare synthetic data quality without training classifiers — measures how
+Compare synthetic data quality without training classifiers, measures how
 well synthetic samples cover the real-data manifold:
 
 ```python
@@ -123,11 +123,14 @@ MLDS/
 │   ├── density.py           # Density score (model-free manifold coverage)
 │   ├── evaluator.py         # SyntheticEvaluator + EvaluationResult
 │   └── metrics.py           # G-Mean, F1, AUC utilities
+├── data/
+│   └── t2d/                 # data example from type 2 diabetes dataset (original and synthetic)
 ├── tests/
 │   └── test_core.py         # Unit tests
 ├── examples/
-│   └── quickstart.py        # End-to-end demo on Iris
-├── pyproject.toml            # PEP 621 packaging + tool configs
+│   ├── quickstart.py        # End-to-end demo on Iris
+│   └── test.py              
+├── pyproject.toml           # PEP 621 packaging + tool configs
 ├── requirements.txt
 ├── LICENSE
 └── README.md
